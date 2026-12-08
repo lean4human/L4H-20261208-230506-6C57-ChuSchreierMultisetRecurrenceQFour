@@ -24,6 +24,30 @@
           "value": "前五个计数与递推确定整个序列。此后每项只需固定次数的算术运算即可求出。"
         }
       },
+      "review": {
+        "boundary_cases": "The ground interval is empty at n = 1. The first occurrence of the fifth lag is n = 6.",
+        "correspondence": {
+          "conclusion": "The proposition asserts the five initial values and the integer recurrence with lags 1 through 5 for all n ≥ 6.",
+          "correspondence": "Each candidate multiset is determined by its multiplicity vector. The finite-set conversion preserves the number of distinct admissible vectors, and converting the counts to ℤ preserves their values and the signed equality.",
+          "definitions": "The target uses the ground multiplicities (2,...,2,1), enumerates distinct submultisets containing n, and counts their multiplicities in the size bound.",
+          "hypotheses": "Indices in the source are positive and parameters are fixed at (2,1,4). The membership condition is equivalent to |F| ≤ 4 min F.",
+          "reviewer": "site-review-I1lCXvP_s8xoQr_nzl6w4kqd6UmUuhFARCkesDo4KaU",
+          "scope": "The fixed printed recurrence is item 3. Items 1, 2, 4 and 5 vary (p,q), Problem 2 asks for a recurrence for arbitrary fixed positive (s,p,q), and Problem 1 varies the multiplicity arrays.",
+          "source_statement": "arXiv:2509.05158v1 §5 item (3) and Integers 26 (2026) #A53 §5 item 3 give the same sequence and conjectured equation."
+        },
+        "dependencies": "The v1 §5 definition and conjecture, confirmed against journal pages 19 and 20, define the source. Mathlib supplies the finite counting operations. The separately pinned TrureTuring declaration proves the conjectured recurrence.",
+        "domains": "Natural indices with the occurring source indices at least 1, submultisets of natural numbers, and integer-valued counts in the recurrence.",
+        "evidence": {
+          "audit_sha256": "fae94a353091acd772d054b19d799d0d38685672ecd380e96bc6115300c86141",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a13e72d1c5874a8076d9c44f784875f27b8d24008d430efed8a507206ba48a85"
+        },
+        "nonvacuity": "The singleton {n} qualifies at every positive n. Enumeration agrees with the fourteen displayed terms and the recurrence on the nine displayed indices after the initial five.",
+        "preparer": "site-publication-b1661f074fa4e88d15fa1218fe9dd95a66fe9d95",
+        "reviewer": "site-review-I1lCXvP_s8xoQr_nzl6w4kqd6UmUuhFARCkesDo4KaU",
+        "source_sha256": "e10994ca9f1d2a31dbaff799bebce0187664cff592172e86a981dd6564bf4a49",
+        "target_digest": "678a1431937b6704e56a2fc48c795bef30068a1487b21c2d0d7338a426041fb7"
+      },
       "source": {
         "authors": [
           "Hùng Việt Chu",
@@ -39,7 +63,7 @@
         "revision": "b1661f074fa4e88d15fa1218fe9dd95a66fe9d95",
         "sha256": "e10994ca9f1d2a31dbaff799bebce0187664cff592172e86a981dd6564bf4a49"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "678a1431937b6704e56a2fc48c795bef30068a1487b21c2d0d7338a426041fb7"
     }
   }

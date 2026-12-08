@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the interval is empty and the ground multiset is {1}. The target only uses positive sequence indices.",
+      "clause": "ground-multiplicities",
+      "conclusion": "This gives precisely the ground multiset from the definition of A with parameters (2,1,4).",
+      "definitions": "Finset.Icc 1 (n - 1) lists each integer in the interval once. The multiset bind replaces it by two copies and adds the singleton {n}.",
+      "dependencies": "Journal §5, printed page 19, and arXiv v1 §5 give the same ground multiset.",
+      "hypotheses": "The specialization s = 2 is fixed throughout. Entries below 1 and above n have multiplicity zero.",
+      "nonvacuity": "The ground multiset always contains the distinguished element n.",
+      "quantifiers": "One ground multiset is fixed for each positive integer n.",
+      "scope_and_credit": "The six authors define this uncolored fixed-multiplicity family. Item 3 fixes s = 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n = 1 the singleton qualifies. A multiset with repeated entries keeps those repetitions in F.card.",
+      "clause": "family-and-count",
+      "conclusion": "The resulting family has cardinality a_n, with the cardinality cast to ℤ in the definition of a.",
+      "definitions": "Multiset.powerset enumerates submultisets. The outer toFinset identifies equal multiplicity vectors. F.card counts multiplicities and the inner toFinset preserves the minimum.",
+      "dependencies": "The source definition in §5 and Mathlib's multiset powerset, cardinality and finite-support minimum implement the counting rule.",
+      "hypotheses": "The membership witness h requires n to occur in F and certifies nonemptiness for min'. The inequality specializes p = 1 and q = 4.",
+      "nonvacuity": "For every positive n the singleton {n} qualifies since 1 ≤ 4n.",
+      "quantifiers": "The filter ranges over every distinct submultiset of the ground multiset at each n.",
+      "scope_and_credit": "Chu, Geng, King, Miller, Tresch and Vasseur set the membership rule. The source's separate colored family would count distinguishable copies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 1 is the first source index. Index 5 is the last index before the five-lag equation first applies.",
+      "clause": "initial-values",
+      "conclusion": "The initial segment is 1, 3, 8, 18, 41, matching the first five of the fourteen printed terms.",
+      "definitions": "Each a i is the integer cast of the admissible-family cardinality at i.",
+      "dependencies": "The enumerated data appear in item (3) of arXiv v1 and item 3 of the journal.",
+      "hypotheses": "Every count uses the same (2,1,4) family and includes the distinguished index.",
+      "nonvacuity": "Enumeration of the multiplicities 0, 1 and 2 below n reproduces all fourteen printed values. The proof adapter checks the first five in the Lean kernel.",
+      "quantifiers": "Five assertions at the fixed positive indices 1, 2, 3, 4 and 5.",
+      "scope_and_credit": "The paper authors report the displayed values. The first five, together with the equation at all n ≥ 6, determine the entire sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the smallest referenced index is 1. Natural subtraction agrees with positive-index subtraction throughout.",
+      "clause": "five-lag-recurrence",
+      "conclusion": "The target asserts the recurrence displayed in item 3 with all coefficients and lags intact.",
+      "definitions": "The five coefficients in lag order are 3, −3, 3, 2 and 1. The count a takes values in ℤ so subtraction has its usual signed meaning.",
+      "dependencies": "Item 3 supplies the equation. The fixed TrureTuring declaration item3_positive supplies the later all-indices Lean proof.",
+      "hypotheses": "The sequence in both source versions begins at 1. Each lag from 1 to 5 is a valid source index precisely when n ≥ 6.",
+      "nonvacuity": "At n = 6 the equation gives 3·41 − 3·18 + 3·8 + 2·3 + 1 = 100, as printed.",
+      "quantifiers": "The equation holds for every natural n ≥ 6, equivalently every integer n ≥ 6.",
+      "scope_and_credit": "The paper's authors present the equation as conjectured in both editions. The formal argument at the pinned TrureTuring commit is subsequent work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a13e72d1c5874a8076d9c44f784875f27b8d24008d430efed8a507206ba48a85",
+  "repository": "lean4human/L4H-20261208-230506-6C57-ChuSchreierMultisetRecurrenceQFour",
+  "reviewer_operation": "site-review-I1lCXvP_s8xoQr_nzl6w4kqd6UmUuhFARCkesDo4KaU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence is the uncolored A-family specialized at (2,1,4). The two versions agree on the ground multiset, n-membership, weighted inequality, fourteen counts and five-lag equation. The frozen bilingual publication states the identical counting and recurrence conditions, with the first five source values serving as initial data. The first eligible index is six because the paper starts at one and the last lag is five. The Lean powerset, deduplication and nonempty finite minimum implement the original family. The paper labels the equation conjectured and gives a counting formula in §5. The later pinned Lean declaration proves the recurrence, and the adapter establishes all five initial values directly. The neighboring items and the general Problem 2 have distinct assertions.",
+  "source_digest": "e10994ca9f1d2a31dbaff799bebce0187664cff592172e86a981dd6564bf4a49",
+  "target_id": "proposition"
+}
