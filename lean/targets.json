@@ -9,5 +9,38 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-230506-6C57-ChuSchreierMultisetRecurrenceQFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n=|\\mathcal{A}^{(2)}_{1,4,n}|$ count the admissible submultisets below. Verify the initial values $(a_1,a_2,a_3,a_4,a_5)=(1,3,8,18,41)$ and prove that for every $n\\ge 6$,\n\n$$a_n=3a_{n-1}-3a_{n-2}+3a_{n-3}+2a_{n-4}+a_{n-5}.$$",
+          "title": "Chu et al.’s Schreier-type multiset recurrence for (s, p, q) = (2, 1, 4)",
+          "value": "The first five counts and the recurrence determine the entire sequence. After these initial values, each term uses a fixed number of arithmetic operations in place of enumerating submultisets."
+        },
+        "zh": {
+          "statement": "令 $a_n=|\\mathcal{A}^{(2)}_{1,4,n}|$ 为下述合格子多重集的个数。验证初值 $(a_1,a_2,a_3,a_4,a_5)=(1,3,8,18,41)$，并证明对每个 $n\\ge 6$，\n\n$$a_n=3a_{n-1}-3a_{n-2}+3a_{n-3}+2a_{n-4}+a_{n-5}.$$",
+          "title": "Chu 等人的 Schreier 型多重集递推猜想（s, p, q）=（2, 1, 4）",
+          "value": "前五个计数与递推确定整个序列。此后每项只需固定次数的算术运算即可求出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hùng Việt Chu",
+          "Yubo Geng",
+          "Julian King",
+          "Steven J. Miller",
+          "Garrett Tresch",
+          "Zachary Louis Vasseur"
+        ],
+        "locator": "arXiv:2509.05158v1, §5, item (3), and Integers 26 (2026), #A53, printed p. 19, §5, item 3. The sequence starts at index 1, so the five-lag recurrence is asserted at every n ≥ 6.",
+        "path": "README.md",
+        "prior_credit": "The six paper authors list the initial counts and conjecture the five-lag recurrence in arXiv v1 and the journal. TrureTuring proves the recurrence for every n ≥ 6 in the later declaration item3_positive.",
+        "revision": "b1661f074fa4e88d15fa1218fe9dd95a66fe9d95",
+        "sha256": "e10994ca9f1d2a31dbaff799bebce0187664cff592172e86a981dd6564bf4a49"
+      },
+      "state": "preparing",
+      "target_digest": "678a1431937b6704e56a2fc48c795bef30068a1487b21c2d0d7338a426041fb7"
+    }
+  }
 }
